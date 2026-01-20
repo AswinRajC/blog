@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Educational Blog - Dashboard</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+</head>
+
+<body class="container mt-4">
+
+<!-- HEADER -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+        <h2>Educational Blog</h2>
+        <h6 class="text-muted">Dashboard</h6>
+    </div>
+
+    <div>
+        <a th:href="@{/posts}" class="btn btn-primary">
+            View Blogs
+        </a>
+
+        <a th:href="@{/create}" class="btn btn-success">
+            Create Post
+        </a>
+    </div>
+</div>
+
+<hr>
+
+<!-- SUMMARY CARDS -->
+<div class="row mb-4">
+
+    <!-- TOTAL POSTS -->
+    <div class="col-md-4">
+        <div class="card text-center p-3 shadow-sm">
+            <h5>Total Posts</h5>
+            <h2 th:text="${postCount}">0</h2>
+        </div>
+    </div>
+
+    <!-- TOTAL COMMENTS -->
+    <div class="col-md-4">
+        <div class="card text-center p-3 shadow-sm">
+            <h5>Total Comments</h5>
+            <h2 th:text="${commentCount}">0</h2>
+        </div>
+    </div>
+
+    <!-- LATEST POSTS COUNT -->
+    <div class="col-md-4">
+        <div class="card text-center p-3 shadow-sm">
+            <h5>Latest Posts</h5>
+            <h2 th:text="${latestPosts.size()}">0</h2>
+        </div>
+    </div>
+
+</div>
+
+<!-- LATEST POSTS TABLE -->
+<h4 class="mb-3">Latest Posts</h4>
+
+<table class="table table-bordered table-striped">
+
+    <thead class="table-dark">
+        <tr>
+            <th>#</th>
+            <th>Title</th>
+            <th>Created Date</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr th:each="post, stat : ${latestPosts}">
+            <td th:text="${stat.count}"></td>
+            <td th:text="${post.title}"></td>
+			<td th:text="${#temporals.format(post.createdAt, 'dd MMM yyyy, hh:mm a')}"></td>
+            <td>
+                <a th:href="@{/post/{id}(id=${post.id})}"
+                   class="btn btn-sm btn-info">
+                    View
+                </a>
+            </td>
+        </tr>
+    </tbody>
+
+</table>
+
+<hr>
+
+</div>
+
+</body>
+</html>
